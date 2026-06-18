@@ -17,8 +17,7 @@ Revision history for Perl extension Net::Whois::IP.
 	-no bug reports for a year... ready for release
 1.10 Mon Sep 6 8:55:33 2010
 	- added case-insensitive flag to pattern match for orgid
-1.19_01 2026-06-12
-
+1.19_01 2026-06-12 - jseymour
     - Fixed whoisip_query() list/scalar return behavior to match documentation
     - Fixed typo in "Failed to Connect" message in _get_connect()
     - Fixed possible undef dereference in _do_processing()
@@ -60,4 +59,7 @@ Revision history for Perl extension Net::Whois::IP.
     - Changed string quoting from double quotes to single quotes where
       there was no variable interpolation, as per current Perl best
       practices
+1.20 2026-06-15 - jseymour
+    - Promoted 1.19_01 to 1.20
+    - Added release tarball to repo
 
