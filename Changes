@@ -59,7 +59,7 @@ Revision history for Perl extension Net::Whois::IP.
     - Changed string quoting from double quotes to single quotes where
       there was no variable interpolation, as per current Perl best
       practices
-1.20 2026-06-15 - jseymour
+1.20 2026-06-18 - jseymour
     - Promoted 1.19_01 to 1.20
     - Added release tarball to repo
 
