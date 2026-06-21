@@ -361,14 +361,16 @@ sub _do_query {
     _do_debug("multiple flag = |" . ($multiple_flag // '') . "|");
 
     foreach my $line (@response) {
-	if($line =~ /^(.+):\s+(.+)$/) {
-	  if( ($multiple_flag) && ($multiple_flag ne '') ) {
-	    # Multiple_flag is set, so get all responses for a given record item
-	    push @{ $hash_response{$1} }, $2;
-	  }else{
-	    # Multiple_flag is not set, so only the last entry for any given record item
-	    $hash_response{$1} = $2;
-	   }
+	if ( $line =~ /^([^:]+):\s*(.*)$/ ) {
+	    my ($key, $val) = ($1, $2);
+
+	    if ( $multiple_flag && $multiple_flag ne '' ) {
+		# Multiple_flag is set, so get all responses for a given record item
+		push @{ $hash_response{$key} }, $val;
+	    } else {
+		# Multiple_flag is not set, so only the last entry for any given record item
+		$hash_response{$key} = $val;
+	    }
 	}
     }
 
