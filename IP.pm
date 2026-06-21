@@ -136,7 +136,7 @@ use feature 'state';
 	     whoisip_query
 	     set_debug
 	    );
-$VERSION = '1.20';
+$VERSION = '1.20_01';
 
 my %whois_servers = (
 	   'RIPE' => 'whois.ripe.net',
