@@ -19,7 +19,7 @@ ip addresses
 		      $optional_registry,
 		      $optional_multiple_flag,
 		      $optional_raw_flag,
-		      $option_array_of_search_options);
+		      $optional_array_of_search_options);
 
 In scalar context (single response hash returned):
 
@@ -34,7 +34,7 @@ In list context (response hash and response chain returned):
 							undef,
 							"true");
 
-    N.B.: See NOTES, below.
+N.B.: See NOTES, below.
 
 The array_of_responses is a reference to an array containing references
 to hashes for each level of query performed.  For example, many records
@@ -55,7 +55,7 @@ If $optional_raw_flag is not undef, the response will be a reference to
 an array containing the raw responses from the registrar instead of a
 reference to a hash. In raw mode, no parsed response chain is returned.
 
-If $option_array_of_search_options is not undef, the first two entries
+If $optional_array_of_search_options is not undef, the first two entries
 will be used to replace TechPhone and OrgTechPhone in the search method.
 This is fairly dangerous and can cause the module not to work at all if
 set incorrectly.
@@ -71,20 +71,21 @@ $optional_multiple_flag set to a value:
 
     my $response = whoisip_query($ip, undef, "true");
     foreach ( sort keys %$response ) {
-	print "$_ is\n"; foreach ( @{ $response->{ $_ } } ) { print " $_\n"; }
+	print "$_ is\n";
+	foreach ( @{ $response->{ $_ } } ) { print " $_\n"; }
     }
 
 $optional_raw_flag set to a value:
 
-my $response = whoisip_query( $ip, undef, undef, "true");
-foreach (@{$response}) { print $_; }
+    my $response = whoisip_query( $ip, undef, undef, "true");
+    foreach (@{$response}) { print $_; }
 
 $optional_array_of_search_options set but not $optional_multiple_flag or
 $optional_raw_flag:
 
-my $search_options = ["NetName","OrgName"];
-my $response = whoisip_query($ip, undef, undef, undef, $search_options);
-foreach (sort keys(%{$response}) ) { print "$_ $response->{$_} \n"; }
+    my $search_options = ["NetName","OrgName"];
+    my $response = whoisip_query($ip, undef, undef, undef, $search_options);
+    foreach (sort keys(%{$response}) ) { print "$_ $response->{$_} \n"; }
 
 =head1 NOTES
 
