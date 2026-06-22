@@ -1,9 +1,5 @@
 package Net::Whois::IP;
 
-########################################
-#$Id: IP.pm,v 1.21 2007-03-07 16:49:36 ben Exp $
-########################################
-
 =head1 NAME
 
 Net::Whois::IP - Perl extension for looking up the whois information for
