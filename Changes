@@ -75,4 +75,7 @@ Revision history for Perl extension Net::Whois::IP.
       (This resolves CPAN RT issue #88989)
     - Removed build artifacts from repo tracking
     - Created .gitignore and added build artifacts to it
+1.20_02 2026-06-22 - jseymour
+    - Improved automated-test skip logic to detect actual port 43
+      unavailability before skipping live WHOIS tests
 

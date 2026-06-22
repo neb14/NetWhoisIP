@@ -1,9 +1,21 @@
 #!/usr/local/bin/perl -w
 
+use IO::Socket::INET;
 use Net::Whois::IP qw(whoisip_query);
 
-if ($ENV{AUTOMATED_TESTING}) {
-    print "1..0 # SKIP Requires live WHOIS queries over port 43; CPAN smoker environments may block or restrict network access\n";
+sub port_43_unavailable {
+    my $sock = IO::Socket::INET->new(
+        PeerHost => 'whois.arin.net',
+        PeerPort => 43,
+        Proto    => 'tcp',
+        Timeout  => 5,
+    );
+
+    return !defined $sock;
+}
+
+if ( $ENV{AUTOMATED_TESTING} && port_43_unavailable() ) {
+    print "1..0 # SKIP Cannot reach whois.arin.net:43; live WHOIS tests require port 43 connectivity\n";
     exit 0;
 }
 

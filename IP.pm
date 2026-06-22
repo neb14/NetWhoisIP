@@ -87,6 +87,20 @@ $optional_raw_flag:
     my $response = whoisip_query($ip, undef, undef, undef, $search_options);
     foreach (sort keys(%{$response}) ) { print "$_ $response->{$_} \n"; }
 
+=head1 TESTING
+
+Some tests perform live WHOIS queries and therefore require
+outbound TCP connectivity to WHOIS servers on port 43.
+
+When running under automated smoke-testing environments
+(C<AUTOMATED_TESTING>), live-query tests are skipped only if
+port 43 connectivity is unavailable. This allows automated
+test systems with working WHOIS access to exercise the live
+query functionality while avoiding false failures on systems
+that restrict outbound WHOIS traffic.
+
+Local development and manual testing are unaffected.
+
 =head1 NOTES
 
 For certain ARIN queries, additional synthesized parent/ancestor
@@ -136,7 +150,7 @@ use feature 'state';
 	     whoisip_query
 	     set_debug
 	    );
-$VERSION = '1.20_01';
+$VERSION = '1.20_02';
 
 my %whois_servers = (
 	   'RIPE' => 'whois.ripe.net',

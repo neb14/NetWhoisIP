@@ -7,11 +7,24 @@
 # (It may become useful if the test is moved to ./t subdirectory.)
 
 BEGIN {
+    use IO::Socket::INET;
+
+    sub port_43_unavailable {
+	my $sock = IO::Socket::INET->new(
+	    PeerHost => 'whois.arin.net',
+	    PeerPort => 43,
+	    Proto    => 'tcp',
+	    Timeout  => 5,
+	);
+
+	return !defined $sock;
+    }
+
     $| = 1;
 
-    if ($ENV{AUTOMATED_TESTING}) {
-        print "1..0 # SKIP Requires live WHOIS queries over port 43; CPAN smoker environments may block or restrict network access\n";
-        exit 0;
+    if ( $ENV{AUTOMATED_TESTING} && port_43_unavailable() ) {
+	print "1..0 # SKIP Cannot reach whois.arin.net:43; live WHOIS tests require port 43 connectivity\n";
+	exit 0;
     }
 
     print "1..1\n";
